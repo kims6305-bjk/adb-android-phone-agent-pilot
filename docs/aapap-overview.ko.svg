@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <rect width="1200" height="760" fill="#0f172a"/>
+  <text x="60" y="78" fill="#f8fafc" font-size="40" font-weight="800">AAPAP</text>
+  <text x="210" y="78" fill="#94a3b8" font-size="24">ADB Android Phone Agent Pilot</text>
+  <text x="60" y="116" fill="#cbd5e1" font-size="19">AI 에이전트가 adb로 실제 안드로이드폰을 대신 씁니다 — USB·와이파이·Tailscale. 순수 Python, 폰 앱 설치 불필요.</text>
+
+  <!-- flow -->
+  <g font-size="18" font-weight="700">
+    <rect x="60" y="150" width="230" height="74" rx="14" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="175" y="184" fill="#38bdf8" text-anchor="middle">AI 에이전트 / 사람</text>
+    <text x="175" y="208" fill="#94a3b8" text-anchor="middle" font-size="14" font-weight="400">Hermes · Claude · Codex</text>
+    <text x="318" y="194" fill="#64748b" font-size="28">→</text>
+    <rect x="350" y="150" width="230" height="74" rx="14" fill="#1e293b" stroke="#a78bfa"/>
+    <text x="465" y="184" fill="#a78bfa" text-anchor="middle">aapap</text>
+    <text x="465" y="208" fill="#94a3b8" text-anchor="middle" font-size="14" font-weight="400">읽기 · 판단 · 누르기 · 검증</text>
+    <text x="608" y="194" fill="#64748b" font-size="28">→</text>
+    <rect x="640" y="150" width="230" height="74" rx="14" fill="#1e293b" stroke="#34d399"/>
+    <text x="755" y="184" fill="#34d399" text-anchor="middle">adb</text>
+    <text x="755" y="208" fill="#94a3b8" text-anchor="middle" font-size="14" font-weight="400">USB · Wi-Fi · Tailscale</text>
+    <text x="898" y="194" fill="#64748b" font-size="28">→</text>
+    <rect x="930" y="150" width="210" height="74" rx="14" fill="#1e293b" stroke="#fbbf24"/>
+    <text x="1035" y="184" fill="#fbbf24" text-anchor="middle">안드로이드폰</text>
+    <text x="1035" y="208" fill="#94a3b8" text-anchor="middle" font-size="14" font-weight="400">사람은 손 놓고 있어도 됨</text>
+  </g>
+
+  <!-- capability cards: 4 x 2 -->
+  <g font-size="15">
+    <g transform="translate(60,260)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">📱 모든 앱</text><text x="18" y="64" fill="#cbd5e1">게임·은행·도구 앱 실행</text><text x="18" y="88" fill="#cbd5e1">화면을 글자로 읽기</text><text x="18" y="112" fill="#cbd5e1">이름으로 누르기·스와이프·입력</text><text x="18" y="136" fill="#64748b" font-size="13">ui · everyday.launch</text></g>
+    <g transform="translate(335,260)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">💬 문자 · 카톡</text><text x="18" y="64" fill="#cbd5e1">번호로 문자 작성</text><text x="18" y="88" fill="#cbd5e1">메신저: 탭 → 대화방 → 입력</text><text x="18" y="112" fill="#cbd5e1">send=True일 때만 전송</text><text x="18" y="136" fill="#64748b" font-size="13">everyday.sms_draft / chat_draft</text></g>
+    <g transform="translate(610,260)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🌐 인터넷 브라우저</text><text x="18" y="64" fill="#cbd5e1">크롬 개발자 소켓 연결</text><text x="18" y="88" fill="#cbd5e1">주소 열기·본문 읽기</text><text x="18" y="112" fill="#cbd5e1">JS 실행·링크 클릭</text><text x="18" y="136" fill="#64748b" font-size="13">browser.Browser</text></g>
+    <g transform="translate(885,260)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🏦 은행 송금</text><text x="18" y="64" fill="#cbd5e1">받는 사람·금액 입력</text><text x="18" y="88" fill="#cbd5e1">확인 화면에서 멈춤</text><text x="18" y="112" fill="#fca5a5">인증(PIN·지문)은 사람이</text><text x="18" y="136" fill="#64748b" font-size="13">레시피: docs/recipes.md</text></g>
+    <g transform="translate(60,430)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🔔 알림 읽기</text><text x="18" y="64" fill="#cbd5e1">지금 뜬 알림 목록</text><text x="18" y="88" fill="#cbd5e1">앱 · 제목 · 본문</text><text x="18" y="112" fill="#cbd5e1">화면 안 건드림</text><text x="18" y="136" fill="#64748b" font-size="13">everyday.notifications</text></g>
+    <g transform="translate(335,430)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🧹 안 쓰는 앱</text><text x="18" y="64" fill="#cbd5e1">마지막 사용일 + 용량</text><text x="18" y="88" fill="#cbd5e1">목록대로 삭제</text><text x="18" y="112" fill="#cbd5e1">미리보기, 삭제 후 재확인</text><text x="18" y="136" fill="#64748b" font-size="13">python -m aapap.apps</text></g>
+    <g transform="translate(610,430)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🎞️ 영상 옮기기</text><text x="18" y="64" fill="#cbd5e1">외장 디스크로 백업</text><text x="18" y="88" fill="#cbd5e1">크기 검증된 것만 삭제</text><text x="18" y="112" fill="#cbd5e1">이어하기, 파일별 기록</text><text x="18" y="136" fill="#64748b" font-size="13">python -m aapap.media</text></g>
+    <g transform="translate(885,430)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🗂️ 앱 폴더 정리</text><text x="18" y="64" fill="#cbd5e1">앱스 화면 카테고리 정리</text><text x="18" y="88" fill="#cbd5e1">JSON 계획대로 생성·채우기</text><text x="18" y="112" fill="#cbd5e1">끝나고 폴더 다시 읽기</text><text x="18" y="136" fill="#64748b" font-size="13">python -m aapap.folders</text></g>
+  </g>
+
+  <!-- measured -->
+  <rect x="60" y="604" width="1080" height="124" rx="14" fill="#111827" stroke="#334155"/>
+  <text x="84" y="640" fill="#f8fafc" font-size="19" font-weight="700">실측: 갤럭시 Z Fold7 1대 (Android 17), Hermes Agent로 실행</text>
+  <g font-size="16" fill="#cbd5e1">
+    <text x="84" y="672">앱 74개 삭제 · 약 9GB</text>
+    <text x="350" y="672">카메라 영상 이동 · 약 28GB 확보</text>
+    <text x="700" y="672">앱 140여 개 → 폴더 20개</text>
+    <text x="84" y="704">앱 346개 46초 분석</text>
+    <text x="350" y="704">화면 읽기+탭 약 0.5~1초 (Tailscale)</text>
+    <text x="700" y="704" fill="#fca5a5">비밀번호 입력 안 함 · 전송·결제 직전 멈춤</text>
+  </g>
+</svg>

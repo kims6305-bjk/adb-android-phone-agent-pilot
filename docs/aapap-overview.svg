@@ -8,7 +8,7 @@
   <g font-size="18" font-weight="700">
     <rect x="60" y="150" width="230" height="74" rx="14" fill="#1e293b" stroke="#38bdf8"/>
     <text x="175" y="184" fill="#38bdf8" text-anchor="middle">AI agent / you</text>
-    <text x="175" y="208" fill="#94a3b8" text-anchor="middle" font-size="14" font-weight="400">Python / terminal</text>
+    <text x="175" y="208" fill="#94a3b8" text-anchor="middle" font-size="14" font-weight="400">Hermes · Claude · Codex</text>
     <text x="318" y="194" fill="#64748b" font-size="28">→</text>
     <rect x="350" y="150" width="230" height="74" rx="14" fill="#1e293b" stroke="#a78bfa"/>
     <text x="465" y="184" fill="#a78bfa" text-anchor="middle">aapap</text>
@@ -37,7 +37,7 @@
 
   <!-- measured -->
   <rect x="60" y="604" width="1080" height="124" rx="14" fill="#111827" stroke="#334155"/>
-  <text x="84" y="640" fill="#f8fafc" font-size="19" font-weight="700">Measured on one Galaxy Z Fold7 (Android 17)</text>
+  <text x="84" y="640" fill="#f8fafc" font-size="19" font-weight="700">Measured on one Galaxy Z Fold7 (Android 17), run by Hermes Agent</text>
   <g font-size="16" fill="#cbd5e1">
     <text x="84" y="672">74 apps uninstalled · ≈9 GB</text>
     <text x="350" y="672">camera videos offloaded · ≈28 GB freed</text>

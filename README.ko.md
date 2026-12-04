@@ -15,7 +15,7 @@ AI 에이전트(또는 터미널의 사람)가 `adb`로 **실제 안드로이드
 
 순수 Python 표준 라이브러리만 씁니다. 폰에는 한글 입력용 키보드(선택) 말고 설치할 게 없습니다.
 
-![AAPAP 한눈에 보기](docs/aapap-overview.svg)
+![AAPAP 한눈에 보기](docs/aapap-overview.ko.svg)
 
 ## 기능
 
@@ -31,6 +31,37 @@ AI 에이전트(또는 터미널의 사람)가 `adb`로 **실제 안드로이드
 | 안 쓰는 앱 | 마지막 사용일·용량 표, 목록대로 삭제 | `python -m aapap.apps` |
 | 영상·사진 옮기기 | 백업 → 크기 대조 → 삭제 → 다시 확인 | `python -m aapap.media` |
 | 앱스 폴더 정리 | JSON 계획대로 폴더 생성·채우기(삼성 One UI) | `python -m aapap.folders` |
+
+## 어떤 에이전트로 쓰나
+
+AAPAP는 Python 함수와 CLI 명령 묶음이라, **셸 명령을 실행할 수 있는 에이전트면 다 쓸 수 있습니다.**
+에이전트에 [SKILL.md](SKILL.md)를 주고 레포 폴더를 알려주면 됩니다.
+
+| 에이전트 | 연결 방법 |
+|---|---|
+| **Hermes Agent** (이 레포의 모든 실측에 사용) | 레포 폴더를 `~/.hermes/skills/aapap/`에 복사. "폰으로 ~해줘"라고 하면 `SKILL.md`를 불러 씁니다 |
+| **OpenClaw** | OpenClaw 워크스페이스의 skills 폴더에 스킬 폴더로 넣기(루트에 `SKILL.md`) |
+| **Claude Code** | `~/.claude/skills/aapap/`(또는 프로젝트의 `.claude/skills/aapap/`)에 복사. `SKILL.md` 머리말을 읽습니다 |
+| **Codex CLI** | 프로젝트 옆에 clone하고 `AGENTS.md`에 한 줄 추가: "폰 작업은 ./adb-android-phone-agent-pilot/SKILL.md 를 따른다" |
+| 그 밖의 에이전트 | `python3 -m aapap…` / `from aapap.ui import …` 를 실행하라고 지시 |
+
+아래 "검증 환경"의 실측은 모두 **Hermes Agent**로 했습니다. 텔레그램으로 요청하면 에이전트가 Tailscale로
+폰을 조종했습니다. 다른 에이전트도 같은 명령을 쓰지만, 폰에서 직접 검증하지는 않았습니다.
+
+## 사용 기록 — Hermes Agent로 실제 폰 쓰기
+
+모든 요청은 채팅으로 Hermes Agent에게 보냈습니다. 실행 경로: 맥미니 → Tailscale → 갤럭시 Z Fold7.
+
+| 요청(요지) | 에이전트가 한 일 | 결과 |
+|---|---|---|
+| "안 쓰는 앱 목록 줘" | 전체 앱의 마지막 사용일·용량을 분류별로 정리 | 후보 242개 → 주인이 74개 선택 |
+| "이거 지워줘" | `pm uninstall --user 0` 후 패키지 목록 재확인 | 74/74 삭제, 약 9GB |
+| "오래된 카메라 영상 SSD로 옮겨줘" | 백업 → 크기 대조 → 삭제 → 재확인 | 폰 폴더 비움, 약 28GB 확보 |
+| "카테고리별 폴더 만들어줘" | 새 폴더 3개 생성, 계획대로 20개 폴더 채움, 폴더마다 재확인 | 앱 140여 개 정리 |
+| "카카오뱅크 이체 돼?" | 실행 → 받는 사람·1원 입력 → 비밀번호 화면에서 멈춤 | 인증은 주인이 직접 |
+| "은행 앱 자동화 돼?"(다른 은행) | 실행했으나 디버깅 중이라 앱이 스스로 종료 | 보고만, 우회 안 함 |
+| "비밀번호 env에 저장하면 되겠네" | 거절: 평문 PIN + 프롬프트 인젝션 = 돈이 나감 | 사람 인증 방식 유지 |
+| 공개 전 점검 | 게임 실행, 크롬 읽기·클릭, 문자 작성·지우기, 알림 | 모두 정상, 전송 없음 |
 
 ## 설치
 
@@ -119,7 +150,7 @@ b = Browser(); t = b.open("https://example.com"); print(b.text(t, 200))
 
 ## 검증 환경
 
-갤럭시 Z Fold7 1대(Android 17, 한국어 One UI), Tailscale 연결:
+갤럭시 Z Fold7 1대(Android 17, 한국어 One UI), Hermes Agent로 Tailscale 연결해 실행:
 
 | 기능 | 결과 |
 |---|---|

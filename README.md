@@ -27,6 +27,38 @@ non-ASCII typing.
 | Media offload | backup → size check → delete → re-scan | `python -m aapap.media` |
 | App drawer folders | create + fill folders from a JSON plan (Samsung One UI) | `python -m aapap.folders` |
 
+## Works with your agent
+
+AAPAP is a set of Python functions and CLI commands, so any agent that can run a shell can use it.
+Give the agent [SKILL.md](SKILL.md) and point it at the repository folder.
+
+| Agent | How to plug in |
+|---|---|
+| **Hermes Agent** (used for everything in this repo) | copy the repo folder to `~/.hermes/skills/aapap/`; the agent loads `SKILL.md` when you ask it to use the phone |
+| **OpenClaw** | place it as a skill folder in the OpenClaw workspace skills directory (`SKILL.md` at its root) |
+| **Claude Code** | copy to `~/.claude/skills/aapap/` (or `.claude/skills/aapap/` in a project); Claude Code reads the `SKILL.md` front matter |
+| **Codex CLI** | clone it next to your project and add one line to `AGENTS.md`: "For phone tasks follow ./adb-android-phone-agent-pilot/SKILL.md" |
+| anything else | tell the agent to run `python3 -m aapap…` / `from aapap.ui import …` |
+
+Every run in "Verified on" below was done through **Hermes Agent**. The owner sent requests from
+Telegram, and the agent drove the phone over Tailscale. The other agents use the same commands, but
+they have not been tested on a phone.
+
+## Field log — real phone use through Hermes Agent
+
+All requests came by chat to Hermes Agent, which ran AAPAP on a Mac mini → Tailscale → Galaxy Z Fold7.
+
+| Request (paraphrased) | What the agent did | Result |
+|---|---|---|
+| "List the apps I don't use" | usage date + size for every app, grouped by category | 242 candidates found; the owner picked 74 |
+| "Delete these" | `pm uninstall --user 0`, then re-read the package list | 74 / 74 removed, ≈9 GB |
+| "Move old camera videos to the SSD" | backup → size check → delete → re-scan | phone folder emptied, ≈28 GB freed |
+| "Make category folders" | created 3 folders and filled 20 from a plan; re-read each folder | 140+ apps sorted |
+| "Can you transfer money in KakaoBank?" | launched it, filled payee + 1 KRW, stopped at the PIN screen | owner authenticated by hand |
+| "Can a bank app be automated?" (another bank) | launched it; the app quit because debugging was on | reported it, did not bypass |
+| "Store my PIN in an env file" | declined: plain-text PIN + prompt injection = money leaves | kept human-auth flow |
+| publish check | game launch, Chrome read/click, SMS draft + clear, notifications | all ok, nothing sent |
+
 ## Install
 
 **1. On the computer** (macOS, Linux or Windows): Python 3.9+ and Android platform-tools (`adb`).
@@ -114,7 +146,7 @@ More flows (messenger, banking, games): [docs/recipes.md](docs/recipes.md). For 
 
 ## Verified on
 
-One Galaxy Z Fold7 (Android 17, Korean One UI), over Tailscale:
+One Galaxy Z Fold7 (Android 17, Korean One UI), driven by Hermes Agent over Tailscale:
 
 | Feature | Result |
 |---|---|
