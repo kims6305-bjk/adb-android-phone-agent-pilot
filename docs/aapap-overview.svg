@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <rect width="1200" height="760" fill="#0f172a"/>
+  <text x="60" y="78" fill="#f8fafc" font-size="40" font-weight="800">AAPAP</text>
+  <text x="210" y="78" fill="#94a3b8" font-size="24">ADB Android Phone Agent Pilot</text>
+  <text x="60" y="116" fill="#cbd5e1" font-size="19">An AI agent drives a real Android phone over adb — USB, Wi-Fi or Tailscale. Pure Python, no phone-side app.</text>
+
+  <!-- flow -->
+  <g font-size="18" font-weight="700">
+    <rect x="60" y="150" width="230" height="74" rx="14" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="175" y="184" fill="#38bdf8" text-anchor="middle">AI agent / you</text>
+    <text x="175" y="208" fill="#94a3b8" text-anchor="middle" font-size="14" font-weight="400">Python / terminal</text>
+    <text x="318" y="194" fill="#64748b" font-size="28">→</text>
+    <rect x="350" y="150" width="230" height="74" rx="14" fill="#1e293b" stroke="#a78bfa"/>
+    <text x="465" y="184" fill="#a78bfa" text-anchor="middle">aapap</text>
+    <text x="465" y="208" fill="#94a3b8" text-anchor="middle" font-size="14" font-weight="400">read · decide · tap · verify</text>
+    <text x="608" y="194" fill="#64748b" font-size="28">→</text>
+    <rect x="640" y="150" width="230" height="74" rx="14" fill="#1e293b" stroke="#34d399"/>
+    <text x="755" y="184" fill="#34d399" text-anchor="middle">adb</text>
+    <text x="755" y="208" fill="#94a3b8" text-anchor="middle" font-size="14" font-weight="400">USB · Wi-Fi · Tailscale</text>
+    <text x="898" y="194" fill="#64748b" font-size="28">→</text>
+    <rect x="930" y="150" width="210" height="74" rx="14" fill="#1e293b" stroke="#fbbf24"/>
+    <text x="1035" y="184" fill="#fbbf24" text-anchor="middle">Android phone</text>
+    <text x="1035" y="208" fill="#94a3b8" text-anchor="middle" font-size="14" font-weight="400">your hands stay free</text>
+  </g>
+
+  <!-- capability cards: 4 x 2 -->
+  <g font-size="15">
+    <g transform="translate(60,260)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">📱 Any app</text><text x="18" y="64" fill="#cbd5e1">launch games, banks, tools</text><text x="18" y="88" fill="#cbd5e1">read screen as text</text><text x="18" y="112" fill="#cbd5e1">tap by label, swipe, type</text><text x="18" y="136" fill="#64748b" font-size="13">ui · everyday.launch</text></g>
+    <g transform="translate(335,260)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">💬 SMS &amp; chat</text><text x="18" y="64" fill="#cbd5e1">draft SMS to a number</text><text x="18" y="88" fill="#cbd5e1">messenger: tab → chat → text</text><text x="18" y="112" fill="#cbd5e1">sends only with send=True</text><text x="18" y="136" fill="#64748b" font-size="13">everyday.sms_draft / chat_draft</text></g>
+    <g transform="translate(610,260)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🌐 Browser</text><text x="18" y="64" fill="#cbd5e1">Chrome via DevTools socket</text><text x="18" y="88" fill="#cbd5e1">open URL, read page text</text><text x="18" y="112" fill="#cbd5e1">run JS, click links</text><text x="18" y="136" fill="#64748b" font-size="13">browser.Browser</text></g>
+    <g transform="translate(885,260)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🏦 Banking</text><text x="18" y="64" fill="#cbd5e1">fill payee + amount</text><text x="18" y="88" fill="#cbd5e1">stop at the confirm screen</text><text x="18" y="112" fill="#fca5a5">human enters PIN / biometrics</text><text x="18" y="136" fill="#64748b" font-size="13">recipe in docs/recipes.md</text></g>
+    <g transform="translate(60,430)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🔔 Notifications</text><text x="18" y="64" fill="#cbd5e1">list active alerts</text><text x="18" y="88" fill="#cbd5e1">app · title · body</text><text x="18" y="112" fill="#cbd5e1">no screen interaction</text><text x="18" y="136" fill="#64748b" font-size="13">everyday.notifications</text></g>
+    <g transform="translate(335,430)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🧹 Unused apps</text><text x="18" y="64" fill="#cbd5e1">last-used date + size</text><text x="18" y="88" fill="#cbd5e1">uninstall from a list</text><text x="18" y="112" fill="#cbd5e1">dry-run, re-checked after</text><text x="18" y="136" fill="#64748b" font-size="13">python -m aapap.apps</text></g>
+    <g transform="translate(610,430)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🎞️ Media offload</text><text x="18" y="64" fill="#cbd5e1">back up to a disk</text><text x="18" y="88" fill="#cbd5e1">delete only size-verified</text><text x="18" y="112" fill="#cbd5e1">resumable, per-file log</text><text x="18" y="136" fill="#64748b" font-size="13">python -m aapap.media</text></g>
+    <g transform="translate(885,430)"><rect width="255" height="150" rx="14" fill="#1e293b"/><text x="18" y="34" fill="#f8fafc" font-size="19" font-weight="700">🗂️ App folders</text><text x="18" y="64" fill="#cbd5e1">sort drawer by category</text><text x="18" y="88" fill="#cbd5e1">create + fill from JSON</text><text x="18" y="112" fill="#cbd5e1">folder re-read after</text><text x="18" y="136" fill="#64748b" font-size="13">python -m aapap.folders</text></g>
+  </g>
+
+  <!-- measured -->
+  <rect x="60" y="604" width="1080" height="124" rx="14" fill="#111827" stroke="#334155"/>
+  <text x="84" y="640" fill="#f8fafc" font-size="19" font-weight="700">Measured on one Galaxy Z Fold7 (Android 17)</text>
+  <g font-size="16" fill="#cbd5e1">
+    <text x="84" y="672">74 apps uninstalled · ≈9 GB</text>
+    <text x="350" y="672">camera videos offloaded · ≈28 GB freed</text>
+    <text x="700" y="672">140+ apps sorted into 20 folders</text>
+    <text x="84" y="704">346 apps scanned in 46 s</text>
+    <text x="350" y="704">screen read + tap ≈ 0.5–1 s over Tailscale</text>
+    <text x="700" y="704" fill="#fca5a5">never types passwords · stops before send / pay</text>
+  </g>
+</svg>

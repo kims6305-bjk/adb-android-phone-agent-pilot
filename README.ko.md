@@ -1,53 +1,150 @@
 # AAPAP — ADB Android Phone Agent Pilot
 
-[English](README.md)
+[English](README.md) · [레시피](docs/recipes.md)
 
-AI 에이전트(또는 터미널의 사람)가 `adb`로 실제 안드로이드폰을 조종하게 해 줍니다.
-화면을 글자로 읽고, 이름으로 누르고, 안 쓰는 앱을 정리하고, 오래된 영상·사진을
-검증 후 폰 밖으로 옮기고, 앱스 화면을 카테고리 폴더로 정리합니다. 순수 Python이며
-폰에 따로 설치할 앱은 없습니다(한글 입력에만 ADBKeyboard 선택 사용).
+AI 에이전트(또는 터미널의 사람)가 `adb`로 **실제 안드로이드폰을 대신 써 줍니다.** 할 수 있는 일:
+
+- 어떤 앱이든 실행(게임·은행·도구)
+- 화면을 글자로 읽고, 이름으로 누르고, 한글로 입력
+- 문자·카톡 작성
+- 크롬을 페이지 내용까지 조종
+- 알림 읽기
+- 안 쓰는 앱 정리
+- 오래된 영상을 검증 후 외장 디스크로 옮기기
+- 앱스 화면을 폴더로 정리
+
+순수 Python 표준 라이브러리만 씁니다. 폰에는 한글 입력용 키보드(선택) 말고 설치할 게 없습니다.
+
+![AAPAP 한눈에 보기](docs/aapap-overview.svg)
 
 ## 기능
 
-| 모듈 | 하는 일 | 안전장치 |
+| 분야 | 방식 | 모듈 |
 |---|---|---|
-| `aapap.ui` | 화면 읽기(`dump`/`show`), `tap_text`, `wait_text`, 스와이프, 한글 입력, 스크린샷 | 전체 일치 정규식, 부분 일치 오탭 방지 |
-| `aapap.apps` | 기준일 이후 안 쓴 앱 목록(용량 포함), 목록대로 삭제 | 기본은 미리보기, 삭제 후 목록 다시 확인 |
-| `aapap.media` | 폴더를 외장 디스크로 백업, 크기 검증된 파일만 폰에서 삭제 | 기본 미리보기, 이어하기, 파일별 기록 |
-| `aapap.folders` | JSON 계획대로 앱스 폴더 생성·채우기(삼성 One UI) | 체크 검증, 끝나고 폴더 다시 읽기 |
+| 앱 실행(게임·은행·도구) | 런처 실행 + 살아있는지 확인 | `everyday.launch` |
+| 화면 읽기·누르기·스와이프·입력 | uiautomator 덤프 → 전체일치 정규식 → 탭 | `ui` |
+| 문자 보내기 | 받는 번호·내용까지 채움, `send=True`일 때만 전송 | `everyday.sms_draft` |
+| 카톡 등 메신저 | 채팅 탭 → 대화방 → 입력, `send=True`일 때만 전송 | `everyday.chat_draft` |
+| 인터넷 브라우저 | adb로 크롬 개발자 소켓 연결: 열기·본문 읽기·JS·클릭 | `browser.Browser` |
+| 은행 송금 | 받는 사람·금액 입력 후 확인 화면에서 멈춤, **인증은 사람이** | [레시피](docs/recipes.md) |
+| 알림 | 앱·제목·본문 목록, 화면 안 건드림 | `everyday.notifications` |
+| 안 쓰는 앱 | 마지막 사용일·용량 표, 목록대로 삭제 | `python -m aapap.apps` |
+| 영상·사진 옮기기 | 백업 → 크기 대조 → 삭제 → 다시 확인 | `python -m aapap.media` |
+| 앱스 폴더 정리 | JSON 계획대로 폴더 생성·채우기(삼성 One UI) | `python -m aapap.folders` |
 
-## 빠른 시작
+## 설치
+
+**1. 컴퓨터**(맥·리눅스·윈도): Python 3.9 이상, 안드로이드 플랫폼 도구(`adb`).
 
 ```bash
-# USB 또는 Wi-Fi/Tailscale(먼저 무선 디버깅 켜기)
-adb connect 100.x.y.z:5555
-export ADB_SERIAL=100.x.y.z:5555
-python test_aapap.py                      # 폰 없이 자체 점검
-python -c "from aapap.ui import show; show()"
-python -m aapap.apps report --since 2026-06-01
-python -m aapap.media DCIM/Old --dest /Volumes/Backup/phone          # 미리보기
-python -m aapap.folders examples/plan.json
+# 맥
+brew install android-platform-tools
+# 우분투/데비안
+sudo apt install adb
+# 윈도: developer.android.com 에서 "SDK Platform-Tools" 받아 PATH에 추가
+
+git clone https://github.com/kims6305-bjk/adb-android-phone-agent-pilot
+cd adb-android-phone-agent-pilot
+python3 test_aapap.py          # 폰 없이 자체 점검 → "all checks passed"
 ```
 
-## 에이전트 원칙
+**2. 폰**(처음 한 번):
+1. 설정 → 휴대전화 정보 → 소프트웨어 정보 → **빌드번호**를 7번 누릅니다(개발자 옵션이 켜짐).
+2. 설정 → 개발자 옵션 → **USB 디버깅**을 켭니다. 선 없이 쓰려면 **무선 디버깅**도 켭니다.
+3. USB로 연결하고 "USB 디버깅을 허용하시겠습니까?"에서 **허용**을 누릅니다.
 
-- **비밀번호·PIN·인증번호·카드번호는 입력하지 않습니다.** 받는 사람·금액 같은 칸만 채우고
-  최종 확인 화면에서 멈춘 뒤 사람이 인증합니다. env 파일에 저장하지도 않습니다.
-- 삭제는 백업 검증 뒤에만, 앱 삭제는 명시한 목록만 합니다.
-- 일부 은행·보안 앱은 개발자 옵션이나 무선 디버깅이 켜져 있으면 실행되지 않습니다.
-  의도된 보안이므로 우회하지 않습니다.
-- 게임처럼 화면을 직접 그리는 앱은 글자가 안 읽힙니다. 스크린샷·이미지 매칭을 쓰고,
-  게임 약관을 지키세요(매크로는 계정 정지 사유가 될 수 있습니다).
+**3. 한글 입력(선택):** 오픈소스 ADBKeyboard를 `adb install ADBKeyboard.apk`로 한 번 설치합니다.
+입력하는 동안에만 이 키보드로 바꿨다가 원래 키보드로 되돌립니다.
+
+## 연결
+
+```bash
+# USB
+adb devices                                  # "<시리얼>  device" 가 보이면 OK
+
+# 같은 와이파이: USB 연결 상태에서 한 번 TCP 모드로
+adb tcpip 5555
+adb connect <폰IP>:5555
+
+# 어디서나: 양쪽에 Tailscale 설치 후 폰의 Tailscale IP로
+adb connect 100.x.y.z:5555
+
+export ADB_SERIAL=100.x.y.z:5555            # 윈도: set ADB_SERIAL=...
+```
+폰을 재부팅하면 TCP 모드가 풀립니다. USB나 무선 디버깅으로 다시 `adb tcpip 5555`를 실행하세요.
+맥에서는 adb가 USB에서 멈추는 문제를 피하려고 `ADB_LIBUSB=1`이 자동으로 켜집니다.
+
+## 사용법
+
+```bash
+# 지금 화면(글자 + 가운데 좌표)
+python3 -c "from aapap.ui import show; show()"
+
+# 기준일 이후 안 쓴 앱(큰 순서)
+python3 -m aapap.apps report --since 2026-06-01 --out unused.tsv
+# 목록대로 삭제(한 줄에 패키지 하나): 미리보기 → --go
+python3 -m aapap.apps uninstall remove.txt
+python3 -m aapap.apps uninstall remove.txt --go
+
+# 영상 옮기기: 미리보기 → --go
+python3 -m aapap.media DCIM/Camera --dest /Volumes/Backup/phone
+python3 -m aapap.media DCIM/Camera --dest /Volumes/Backup/phone --go
+
+# 앱스 폴더 정리({"폴더": ["앱 이름", ...]})
+python3 -m aapap.folders examples/plan.json
+```
+
+Python이나 에이전트 도구에서:
+
+```python
+from aapap.ui import show, tap_text, wait_text, input_text
+from aapap.everyday import launch, sms_draft, chat_draft, notifications
+from aapap.browser import Browser
+
+launch("com.android.settings"); tap_text(r"^배터리$"); wait_text(r"^배터리$")
+sms_draft("01012345678", "조금 늦어요")                     # 작성만, 전송 안 함
+chat_draft("com.kakao.talk", r"^채팅 탭$", r"^엄마", "저녁 7시?")  # 작성만
+b = Browser(); t = b.open("https://example.com"); print(b.text(t, 200))
+```
+메신저·은행·게임 흐름은 [docs/recipes.md](docs/recipes.md)에, 에이전트용 절차는 [SKILL.md](SKILL.md)에 있습니다.
+
+## 에이전트 원칙(내장, 유지하세요)
+
+- **비밀번호·PIN·인증번호·카드번호는 입력하지도, 묻지도, 저장하지도 않습니다.** 칸만 채우고 최종 확인
+  화면에서 멈춥니다. 인증은 사람이 폰에서 직접 합니다.
+- 전송·결제·삭제는 기본이 미리보기나 작성까지입니다. 실제 실행은 명시적으로 허락받았을 때만 합니다(`send=True`, `--go`).
+- 행동할 때마다 화면을 다시 읽습니다. 보고하는 건수는 스크립트가 센 숫자가 아니라 다시 읽은 결과입니다.
+- 디버깅이 켜져 있으면 실행을 거부하는 은행 앱이 있습니다. 보안 기능이므로 우회하지 않습니다.
+- 화면 덤프와 스크린샷은 개인정보입니다. 로컬에만 둡니다.
+
+## 검증 환경
+
+갤럭시 Z Fold7 1대(Android 17, 한국어 One UI), Tailscale 연결:
+
+| 기능 | 결과 |
+|---|---|
+| 화면 읽기·탭·한글 입력 | 정상 |
+| 게임 실행, 카카오뱅크 실행 | 둘 다 정상(다른 은행 앱 하나는 디버깅 중 종료됨, 의도된 보안) |
+| 카카오뱅크 내 계좌 이체 | 비밀번호 화면까지 진행 후 사람에게 넘김 |
+| 문자 작성·지우기 | 정상(전송 안 함) |
+| 카톡 나와의 채팅 작성 | 정상(직접 검증한 흐름) |
+| 크롬 열기·본문 읽기·링크·클릭 | 정상 |
+| 알림 | 정상(알림 6건, 앱 5개) |
+| 안 쓰는 앱 | 346개를 46초에 분석 |
+| 앱 삭제 | 74개, 약 9GB |
+| 영상 옮기기 | 카메라 영상 백업·검증 후 약 28GB 확보 |
+| 앱 폴더 | 앱 140여 개를 폴더 20개로 정리 |
 
 ## 한계
 
-- 네트워크 너머로 화면 읽기+누르기 한 번에 0.5~1초 → 양식·일상 작업용, 실시간 게임은 불가.
-- `aapap.folders`는 한국어 One UI에서 검증했습니다. `LABELS`의 영어 값은 미검증입니다.
-- 사용 기록(`dumpsys usagestats`)은 최근 몇 달만 남습니다. "안 씀"은 그 기간 안의 기준입니다.
+- 네트워크 너머로 화면 읽기 + 누르기 한 번에 0.5~1초가 걸립니다. 양식 입력·일상 작업용이고, 실시간 게임은 안 됩니다.
+- 게임처럼 화면을 직접 그리는 앱은 글자가 안 읽힙니다. `screenshot()`에 이미지 매칭이나 비전 모델을 쓰세요.
+- `aapap.folders`의 라벨은 한국어 One UI에서만 검증했습니다.
+- 사용 기록은 폰이 보관하는 최근 몇 달만 있습니다. "안 씀"은 그 기간 안의 기준입니다.
 
 ## 라이선스
 
-소스 공개(오픈소스 아님). 깃허브 포크는 허용, 외부 복제·재게시·AI 학습 수집·재구현
-(클린룸 포함)은 금지입니다. [LICENSE](LICENSE), [NOTICE](NOTICE) 참고.
+소스 공개(오픈소스 아님). 깃허브 포크는 허용합니다. 외부 복제·재게시·AI 학습 수집·재구현(클린룸 포함)은
+금지합니다. [LICENSE](LICENSE), [NOTICE](NOTICE)를 보세요.
 
 © 2026 kims6305-bjk

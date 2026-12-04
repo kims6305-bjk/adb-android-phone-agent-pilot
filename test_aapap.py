@@ -24,4 +24,7 @@ picker = ET.fromstring('''<h><node resource-id="p:id/title" text="Maps" bounds="
 <node resource-id="p:id/title" text="Mail" bounds="[0,300][500,360]"/>
 <node checkable="true" checked="false" bounds="[900,310][960,350]"/></h>''')
 assert [(t, c) for t, c, _ in rows(picker)] == [("Maps", True), ("Mail", False)]
+from aapap.everyday import parse_notifications
+nd = "Notification List:\n  NotificationRecord(0x1: pkg=com.x.chat user=0\n    android.title=String (Mom)\n    android.text=String (dinner?)\n  NotificationRecord(0x2: pkg=com.x.chat\n    android.title=String (Mom)\n    android.text=String (dinner?)\n"
+assert parse_notifications(nd) == [("com.x.chat", "Mom", "dinner?")], parse_notifications(nd)
 print("all checks passed")

@@ -57,6 +57,15 @@ def tap_text(pattern, **kw):
     return n
 
 
+def tap_id(suffix, ns=None):
+    """Tap the first element whose resource-id ends with `suffix` (e.g. 'transferConfirmButton')."""
+    hits = [n for n in (ns if ns is not None else dump()) if n[2].endswith(suffix)]
+    if not hits:
+        raise LookupError(f"no element id: {suffix}")
+    tap(*hits[0][3])
+    return hits[0]
+
+
 def wait_text(pattern, timeout=15, interval=1.0, **kw):
     end = time.time() + timeout
     while time.time() < end:

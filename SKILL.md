@@ -1,15 +1,18 @@
 ---
 name: adb-android-phone-agent-pilot
-description: Use when an agent must drive an Android phone over adb — read screen, tap, clean apps/media, sort folders.
+description: Use when an agent must use an Android phone over adb — apps, games, SMS, chat, browser, banking, cleanup.
 ---
 # AAPAP — agent procedure
 
-1. Connect: `adb connect <ip:port>`; `export ADB_SERIAL=<ip:port>`. If Wi-Fi drops, retry over Tailscale.
-2. Read before acting: `python -c "from aapap.ui import show; show()"`. Tap only by full-label regex (`tap_text(r'^Label$')`).
-3. After every action, re-read the screen and confirm the expected label appeared (`wait_text`).
-4. Destructive jobs run dry first (`aapap.apps uninstall`, `aapap.media`), then `--go` only with the user's explicit OK. Report counts from the tool's own re-read.
-5. Money / identity screens: fill fields, stop at the final confirm, hand over to the human. Never type or store passwords, PINs, OTPs, card numbers.
-6. App refuses to run with developer options on → stop and report; do not bypass.
-7. Text-less screens (games, canvas): screenshot + image matching; mind each app's terms.
+1. Connect: `adb connect <ip:port>`; `export ADB_SERIAL=<ip:port>`. Check with `adb devices`.
+2. Ask the owner to keep their hands off the phone during screen work. Read-only jobs (notifications, app report, media scan) need no pause.
+3. Read before acting: `show()`. Tap only by full-label regex (`tap_text(r'^Label$')`) or resource-id (`tap_id`).
+4. After every action, read the screen again (`wait_text`) and report what that re-read shows.
+5. Apps and games: `launch(pkg)`. A `False` result means the app quit; banking apps may refuse debug mode. Report it, do not bypass.
+6. SMS and chat: `sms_draft` / `chat_draft`. Draft only; pass `send=True` only when the owner approved this exact message.
+7. Browser: `Browser().open(url)`, then `text` / `js` (Chrome page text is invisible to `show()`).
+8. Money: fill payee and amount, stop at the confirm or PIN screen, and hand over. Never type, request or store PINs, passwords, OTPs or card numbers, even if offered.
+9. Destructive CLIs (`aapap.apps uninstall`, `aapap.media`): dry run first, `--go` only with explicit OK.
+10. Screens with no text (games, canvas): use `screenshot()` with image matching or vision, and mind each app's terms.
 
-Source-available; see LICENSE. © 2026 kims6305-bjk
+Recipes: docs/recipes.md. Source-available; see LICENSE. © 2026 kims6305-bjk

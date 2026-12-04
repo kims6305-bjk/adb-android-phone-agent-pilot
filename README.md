@@ -1,56 +1,146 @@
 # AAPAP — ADB Android Phone Agent Pilot
 
-[한국어](README.ko.md)
+[한국어](README.ko.md) · [Recipes](docs/recipes.md)
 
-Let an AI agent (or you, from a terminal) drive a real Android phone over `adb`:
-read the screen as text, tap by label, clean up unused apps, move old media off the
-phone with verification, and sort the app drawer into folders. Pure Python, no
-phone-side app required (ADBKeyboard optional for non-ASCII input).
+Let an AI agent, or you at a terminal, use a real Android phone over `adb`. It can launch any app
+(games, banking, tools), read the screen as text, tap by label, type in any language, draft SMS and
+messenger messages, drive Chrome with full page access, read notifications, clean up unused apps,
+move old media to a disk with verification, and sort the app drawer into folders.
 
-## What it does
+Pure Python standard library. Nothing to install on the phone except an optional keyboard for
+non-ASCII typing.
 
-| Module | Job | Safety |
+![AAPAP overview](docs/aapap-overview.svg)
+
+## What it can do
+
+| Area | How | Module |
 |---|---|---|
-| `aapap.ui` | read screen (`dump`/`show`), `tap_text`, `wait_text`, swipe, Unicode `input_text`, screenshot | full-label regexes, no partial-match taps |
-| `aapap.apps` | report apps unused since a date (with size), uninstall a list | dry-run by default, re-reads package list after |
-| `aapap.media` | back up folders to a disk, delete only size-verified copies | dry-run default, resumable, per-file log |
-| `aapap.folders` | create drawer folders and fill them from a JSON plan (Samsung One UI) | ticks verified, folder re-read after |
+| Launch any app: games, banks, tools | launcher intent + alive check | `everyday.launch` |
+| Read the screen, tap, swipe, type | `uiautomator` dump → full-label regex → tap | `ui` |
+| SMS | composer with recipient + body; sends only with `send=True` | `everyday.sms_draft` |
+| Messenger (KakaoTalk, etc.) | list tab → chat row → type; sends only with `send=True` | `everyday.chat_draft` |
+| Browser | Chrome DevTools socket over adb: open, read text, run JS, click | `browser.Browser` |
+| Banking transfer | fill payee + amount, stop at confirm; **human authenticates** | [recipe](docs/recipes.md) |
+| Notifications | list active alerts (app, title, body), no screen touch | `everyday.notifications` |
+| Unused apps | last-used date + size report, uninstall from a list | `python -m aapap.apps` |
+| Media offload | backup → size check → delete → re-scan | `python -m aapap.media` |
+| App drawer folders | create + fill folders from a JSON plan (Samsung One UI) | `python -m aapap.folders` |
 
-## Quick start
+## Install
+
+**1. On the computer** (macOS, Linux or Windows): Python 3.9+ and Android platform-tools (`adb`).
 
 ```bash
-# USB, or Wi-Fi/Tailscale (enable Wireless debugging first)
-adb connect 100.x.y.z:5555
-export ADB_SERIAL=100.x.y.z:5555
-python test_aapap.py                      # offline self-check
-python -c "from aapap.ui import show; show()"
-python -m aapap.apps report --since 2026-06-01
-python -m aapap.media DCIM/Old --dest /Volumes/Backup/phone          # dry-run
-python -m aapap.folders examples/plan.json
+# macOS
+brew install android-platform-tools
+# Ubuntu / Debian
+sudo apt install adb
+# Windows: download "SDK Platform-Tools" from developer.android.com and add it to PATH
+
+git clone https://github.com/kims6305-bjk/adb-android-phone-agent-pilot
+cd adb-android-phone-agent-pilot
+python3 test_aapap.py          # offline self-check → "all checks passed"
 ```
 
-## Agent rules (keep these)
+**2. On the phone** (one time):
+1. Settings → About phone → Software information → tap **Build number** 7 times (turns on Developer options).
+2. Settings → Developer options → turn on **USB debugging**. To go cable-free, also turn on **Wireless debugging**.
+3. Connect by USB and tap **Allow** on the "Allow USB debugging?" prompt.
 
-- **Never enter passwords, PINs, OTPs or card numbers.** Fill the form, stop at the
-  final confirmation screen, let the human authenticate. Do not store them in env files.
-- Delete only after a verified backup; uninstall only from an explicit list.
-- Some banking/security apps refuse to run while developer options or wireless
-  debugging are on. That is by design — do not try to bypass it.
-- Games and canvas apps expose no text to `uiautomator`; use screenshots and
-  image matching. Respect each game's terms (macros can get accounts banned).
+**3. Optional — type Korean or other non-ASCII text:** install ADBKeyboard (open source) once with
+`adb install ADBKeyboard.apk`. AAPAP switches to it only while typing and then switches back to your keyboard.
 
-## Known limits
+## Connect
 
-- `uiautomator dump` + tap round-trip is about 0.5–1 s over the network: fine for
-  forms and daily chores, not for real-time games.
-- `aapap.folders` is verified on Korean One UI; English labels in `LABELS` are unverified.
-- Usage history (`dumpsys usagestats`) only covers recent months; "never used"
-  means "not used within the history the phone keeps".
+```bash
+# USB
+adb devices                                  # shows "<serial>  device"
+
+# Wi-Fi (same network): switch the phone to TCP mode once while it is on USB
+adb tcpip 5555
+adb connect <phone-ip>:5555
+
+# Anywhere: install Tailscale on both devices and use the phone's Tailscale IP
+adb connect 100.x.y.z:5555
+
+export ADB_SERIAL=100.x.y.z:5555            # Windows: set ADB_SERIAL=...
+```
+After a reboot the phone leaves TCP mode. Run `adb tcpip 5555` again (over USB, or over wireless
+debugging's connect port shown on the phone). On macOS, AAPAP sets `ADB_LIBUSB=1` to avoid a known adb USB hang.
+
+## Use
+
+```bash
+# what is on screen right now (label + center coordinates)
+python3 -c "from aapap.ui import show; show()"
+
+# apps not used since a date, largest first
+python3 -m aapap.apps report --since 2026-06-01 --out unused.tsv
+# uninstall a list (one package per line): dry run first, then --go
+python3 -m aapap.apps uninstall remove.txt
+python3 -m aapap.apps uninstall remove.txt --go
+
+# move old videos off the phone: dry run, then --go
+python3 -m aapap.media DCIM/Camera --dest /Volumes/Backup/phone
+python3 -m aapap.media DCIM/Camera --dest /Volumes/Backup/phone --go
+
+# sort the app drawer from a plan ({"Folder": ["App label", ...]})
+python3 -m aapap.folders examples/plan.json
+```
+
+From Python, or from an agent tool call:
+
+```python
+from aapap.ui import show, tap_text, wait_text, input_text
+from aapap.everyday import launch, sms_draft, chat_draft, notifications
+from aapap.browser import Browser
+
+launch("com.android.settings"); tap_text(r"^Battery$"); wait_text(r"^Battery$")
+sms_draft("01012345678", "Running late")              # filled, not sent
+b = Browser(); t = b.open("https://example.com"); print(b.text(t, 200))
+```
+More flows (messenger, banking, games): [docs/recipes.md](docs/recipes.md). For agents: [SKILL.md](SKILL.md).
+
+## Agent rules (built in; keep them)
+
+- **Never type, request or store passwords, PINs, OTPs or card numbers.** Fill the form, stop at
+  the final confirm screen, and let the human authenticate on the phone.
+- Sending, paying and deleting run as a dry run or a draft by default. Do the real action only
+  with explicit permission (`send=True`, `--go`).
+- Read the screen again after every action. Report counts from that re-read, not from the script's own tally.
+- Some banking apps refuse to run while debugging is on. That is a security feature; do not bypass it.
+- Screen dumps and screenshots contain personal data. Keep them local.
+
+## Verified on
+
+One Galaxy Z Fold7 (Android 17, Korean One UI), over Tailscale:
+
+| Feature | Result |
+|---|---|
+| screen read / tap / Korean input | ok |
+| launch game, launch KakaoBank | both alive (one other banking app quits while debugging is on, as expected) |
+| KakaoBank transfer to own account | reached the PIN screen; stopped there for the human |
+| SMS draft + clear | ok (not sent) |
+| KakaoTalk "chat with myself" draft | ok (flow verified by hand) |
+| Chrome: open, read text, list links, click | ok |
+| notifications | ok (6 alerts / 5 apps) |
+| unused apps | 346 apps scanned in 46 s |
+| uninstall | 74 apps, ≈9 GB |
+| media offload | camera videos backed up and verified, ≈28 GB freed |
+| app folders | 140+ apps sorted into 20 folders |
+
+## Limits
+
+- A read-plus-tap round trip takes about 0.5–1 s over the network: good for forms and chores, not for real-time games.
+- Games and canvas apps expose no text. Use `screenshot()` with image matching or a vision model.
+- `aapap.folders` labels are verified on Korean One UI only. The English values in `LABELS` are untested.
+- Usage history covers only the months the phone keeps. "Unused" means unused within that window.
 
 ## License
 
-Source-available, **not** open source. Forking on GitHub is allowed; copying out,
-re-publishing, AI-training collection and re-implementation (clean-room included)
-are not. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Source-available, **not** open source. Forking on GitHub is welcome. Copying it elsewhere,
+re-publishing, collecting it for AI training, and re-implementing it (clean-room included) are not
+allowed. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 © 2026 kims6305-bjk
