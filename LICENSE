@@ -1,35 +1,46 @@
-AAPAP Source-Available License 1.0
+kims6305-bjk Source-Available Non-Commercial License 1.0
 Copyright (c) 2026 kims6305-bjk. All rights reserved.
+Project: https://github.com/kims6305-bjk/adb-android-phone-agent-pilot
 
 This is NOT an open-source license. The source is published so it can be read,
-used and improved through forks — not copied out or re-implemented.
+tried and improved through GitHub forks.
 
 1. PERMITTED
-   a. Install and run the software on devices you own or are authorised to
-      control, for personal or commercial work. You own your outputs.
+   a. Read the source, and install, run and modify it for personal,
+      educational, research or other non-commercial purposes.
    b. Fork this repository on GitHub and modify your fork, provided the fork
-      keeps this LICENSE, the NOTICE file and the copyright line unchanged,
-      stays linked to this repository as a fork, and is not offered under
-      other terms. Pull requests back to this repository are welcome.
+      keeps this LICENSE, the NOTICE file and the copyright lines unchanged,
+      stays linked to this repository as a GitHub fork, and is not offered
+      under other terms. Pull requests back to this repository are welcome.
 
 2. NOT PERMITTED without prior written permission from the copyright holder
-   a. Copying, re-publishing, re-distributing or selling the software, or any
-      substantial part of it, outside a GitHub fork as allowed in 1(b).
-   b. Scraping, crawling, mirroring, or collecting this repository or its
-      contents for datasets or for training or fine-tuning AI models.
-   c. Re-implementation: producing, or instructing a person or AI system to
-      produce, software that reproduces the structure, workflows, safety
-      gates or documented procedures of this software where the producer had
-      access to this repository ("clean-room" re-implementation included).
-      Reading this repository counts as access.
-   d. Removing or altering this LICENSE, the NOTICE, or copyright lines.
+   a. Commercial use: using the software or anything derived from it for
+      commercial advantage, including in a product or service that is sold,
+      licensed, hosted for customers or otherwise used to earn revenue.
+   b. Copying, re-publishing, mirroring, redistributing or selling the
+      software, or any substantial part of it, outside a GitHub fork allowed
+      in 1(b).
+   c. Collecting this repository or its contents into datasets, or using them
+      to train or fine-tune AI models.
+   d. Removing or altering this LICENSE, the NOTICE or copyright lines, or
+      presenting the software as your own work.
 
-3. Accessing, cloning, forking or using this repository means you accept
-   these terms. If you do not accept them, do not access or use it.
+3. RE-IMPLEMENTATIONS
+   Software that a person or AI system produced with access to this
+   repository (reading it counts as access), and that reproduces its
+   structure, workflows, gates or documented procedures, is treated as a
+   derivative of this software. Such a derivative is subject to sections 1
+   and 2 and must carry the attribution:
+   "Based on https://github.com/kims6305-bjk/adb-android-phone-agent-pilot by kims6305-bjk".
 
-4. Any breach ends your permissions under this license automatically.
+4. EARLIER VERSIONS AND THIRD-PARTY PARTS
+   Copies obtained before 2026-12-05 keep the license they were obtained under
+   (for example MIT) for those copies. Third-party components and contributions listed
+   in NOTICE keep their own licenses.
 
-5. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IT DRIVES
-   A REAL PHONE: YOU ARE RESPONSIBLE FOR WHAT IT TAPS, DELETES OR UNINSTALLS.
-   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR LOSS,
-   INCLUDING DATA LOSS OR FINANCIAL LOSS.
+5. Using, cloning or forking this repository means you accept these terms.
+   Any breach ends your permissions under this license automatically.
+
+6. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT
+   SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR LOSS, INCLUDING DATA
+   LOSS OR FINANCIAL LOSS, ARISING FROM THE SOFTWARE OR ITS USE.
