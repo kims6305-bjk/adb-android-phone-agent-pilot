@@ -1,0 +1,5 @@
+AAPAP — ADB Android Phone Agent Pilot
+Copyright (c) 2026 kims6305-bjk. Original work. See LICENSE.
+
+Third-party tools invoked at runtime keep their own licenses and are not
+bundled: Android Debug Bridge (adb), ADBKeyboard (optional, for Unicode input).

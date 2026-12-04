@@ -1,0 +1,35 @@
+AAPAP Source-Available License 1.0
+Copyright (c) 2026 kims6305-bjk. All rights reserved.
+
+This is NOT an open-source license. The source is published so it can be read,
+used and improved through forks — not copied out or re-implemented.
+
+1. PERMITTED
+   a. Install and run the software on devices you own or are authorised to
+      control, for personal or commercial work. You own your outputs.
+   b. Fork this repository on GitHub and modify your fork, provided the fork
+      keeps this LICENSE, the NOTICE file and the copyright line unchanged,
+      stays linked to this repository as a fork, and is not offered under
+      other terms. Pull requests back to this repository are welcome.
+
+2. NOT PERMITTED without prior written permission from the copyright holder
+   a. Copying, re-publishing, re-distributing or selling the software, or any
+      substantial part of it, outside a GitHub fork as allowed in 1(b).
+   b. Scraping, crawling, mirroring, or collecting this repository or its
+      contents for datasets or for training or fine-tuning AI models.
+   c. Re-implementation: producing, or instructing a person or AI system to
+      produce, software that reproduces the structure, workflows, safety
+      gates or documented procedures of this software where the producer had
+      access to this repository ("clean-room" re-implementation included).
+      Reading this repository counts as access.
+   d. Removing or altering this LICENSE, the NOTICE, or copyright lines.
+
+3. Accessing, cloning, forking or using this repository means you accept
+   these terms. If you do not accept them, do not access or use it.
+
+4. Any breach ends your permissions under this license automatically.
+
+5. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IT DRIVES
+   A REAL PHONE: YOU ARE RESPONSIBLE FOR WHAT IT TAPS, DELETES OR UNINSTALLS.
+   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR LOSS,
+   INCLUDING DATA LOSS OR FINANCIAL LOSS.

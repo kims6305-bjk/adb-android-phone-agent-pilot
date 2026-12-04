@@ -1,0 +1,14 @@
+# AAPAP — no crawling, scraping, or AI-training collection of this repository.
+User-agent: *
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: CCBot
+Disallow: /
+User-agent: Bytespider
+Disallow: /
