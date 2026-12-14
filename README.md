@@ -2,6 +2,10 @@
 
 [한국어](README.ko.md) · [Recipes](docs/recipes.md)
 
+> **TL;DR** — What: a pure-Python-stdlib toolkit that lets an AI agent (or you at a terminal) drive a real Android phone over `adb`: launch apps, read the screen as text, tap by label, type, draft SMS/messenger messages, drive Chrome, read notifications, and clean up apps and media.
+> For: people who want a shell-capable agent (Hermes Agent, Claude Code, Codex CLI, OpenClaw) to handle phone chores.
+> Bottom line: verified on one Galaxy Z Fold7 through Hermes Agent (e.g. 74 unused apps removed, ≈9 GB freed); sending, paying and deleting are dry-run or draft by default, and passwords, PINs and OTPs are always left to the human.
+
 Let an AI agent, or you at a terminal, use a real Android phone over `adb`. It can launch any app
 (games, banking, tools), read the screen as text, tap by label, type in any language, draft SMS and
 messenger messages, drive Chrome with full page access, read notifications, clean up unused apps,
@@ -168,6 +172,17 @@ One Galaxy Z Fold7 (Android 17, Korean One UI), driven by Hermes Agent over Tail
 - Games and canvas apps expose no text. Use `screenshot()` with image matching or a vision model.
 - `aapap.folders` labels are verified on Korean One UI only. The English values in `LABELS` are untested.
 - Usage history covers only the months the phone keeps. "Unused" means unused within that window.
+
+## FAQ
+
+### How do I let an AI agent control my Android phone?
+Turn on USB debugging, install `adb` and connect the phone (USB, Wi-Fi or Tailscale), then give your agent [SKILL.md](SKILL.md) and point it at this folder. Any agent that can run a shell can call the `python3 -m aapap…` commands or the `aapap` Python functions.
+
+### Can it make bank transfers or enter my PIN?
+It can fill the payee and amount and stop at the confirm screen, but it never types, requests or stores passwords, PINs, OTPs or card numbers; the human authenticates on the phone. Some banking apps refuse to run while debugging is on, and AAPAP does not bypass that.
+
+### Does it work for real-time games?
+Not well. A read-plus-tap round trip takes about 0.5–1 s over the network, and games expose no text, so you need `screenshot()` with image matching or a vision model.
 
 ## License
 
